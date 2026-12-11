@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SOLE EDT - Kurumsal Hijyen ve Endüstriyel Tedarik Çözümleri" />
+  <title>SOLE EDT | Kurumsal Hijyen & Endüstriyel Tedarik Çözümleri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-sand: #F2EDE4;
+      --bg-card: #FFFFFF;
+      --ink-dark: #1A1816;
+      --ink-muted: #665E55;
+      --gold-primary: #B89352;
+      --gold-light: #D4B47B;
+      --gold-dark: #8C6B32;
+      --gold-glow: rgba(184, 147, 82, 0.22);
+      --border-soft: rgba(184, 147, 82, 0.2);
+      --shadow-soft: 0 12px 35px rgba(26, 24, 22, 0.05);
+      --shadow-hover: 0 22px 48px rgba(140, 107, 50, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* PRELOADER */
+    #preloader {
+      position: fixed; inset: 0; background: #141210; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #preloader.hidden { opacity: 0; visibility: hidden; }
+    .loader-logo {
+      font-family: 'Cormorant Garamond', serif; font-size: 3.4rem; font-weight: 700;
+      letter-spacing: 8px; color: var(--gold-light); animation: pulseGold 1.6s infinite ease-in-out;
+    }
+    .loader-sub { font-size: 0.75rem; letter-spacing: 5px; text-transform: uppercase; color: #A89E91; margin-top: 6px; }
+    .loader-bar { width: 180px; height: 2px; background: rgba(255,255,255,0.1); margin-top: 24px; overflow: hidden; border-radius: 2px; }
+    .loader-bar::after {
+      content: ''; display: block; width: 50%; height: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      animation: slideBar 1.2s infinite ease-in-out;
+    }
+    @keyframes pulseGold { 0%, 100% { opacity: 0.75; transform: scale(0.98); } 50% { opacity: 1; transform: scale(1.02); } }
+    @keyframes slideBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
+
+    /* PAGE TRANSITION CURTAIN */
+    #pageCurtain {
+      position: fixed; inset: 0; background: linear-gradient(135deg, #1A1816 0%, #2B251D 100%);
+      z-index: 8000; transform: translateY(100%); pointer-events: none;
+      transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #pageCurtain.active { transform: translateY(0%); }
+    #pageCurtain span { font-family: 'Cormorant Garamond', serif; color: var(--gold-light); font-size: 2rem; letter-spacing: 6px; text-transform: uppercase; }
+
+    /* HEADER & NAVBAR */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(250, 248, 245, 0.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-container {
+      max-width: 1340px; margin: 0 auto; padding: 0 28px; height: 82px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      display: flex; align-items: center; justify-content: center; color: #fff;
+      box-shadow: 0 6px 18px var(--gold-glow);
+    }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; letter-spacing: 4px; line-height: 1; color: var(--ink-dark); }
+    .brand-subtitle { font-size: 0.68rem; font-weight: 600; letter-spacing: 3.5px; color: var(--gold-dark); text-transform: uppercase; margin-top: 2px; }
+
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-btn {
+      background: transparent; border: none; padding: 10px 18px; font-family: inherit;
+      font-size: 0.92rem; font-weight: 600; color: var(--ink-muted); border-radius: 999px;
+      cursor: pointer; transition: var(--transition);
+    }
+    .nav-btn:hover { color: var(--ink-dark); background: rgba(184, 147, 82, 0.08); }
+    .nav-btn.active { color: #fff; background: var(--ink-dark); box-shadow: 0 6px 16px rgba(26, 24, 22, 0.16); }
+
+    .quote-drawer-btn {
+      display: flex; align-items: center; gap: 9px;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #fff; border: none; padding: 11px 20px; border-radius: 999px;
+      font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      box-shadow: 0 8px 20px var(--gold-glow); transition: var(--transition);
+    }
+    .quote-drawer-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(140, 107, 50, 0.32); }
+    .quote-badge {
+      background: #fff; color: var(--ink-dark); font-size: 0.75rem; font-weight: 800;
+      min-width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px;
+    }
+
+    /* SPA VIEWS */
+    .page-view { display: none; animation: pageFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .page-view.active { display: block; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* HERO */
+    .hero {
+      max-width: 1340px; margin: 32px auto 64px; padding: 0 28px;
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px;
+      background: var(--bg-sand); border: 1px solid var(--border-soft); border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+      color: var(--gold-dark); margin-bottom: 20px;
+    }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 4.6vw, 4.3rem); font-weight: 700; line-height: 1.08; margin-bottom: 20px; }
+    .hero h1 span { color: var(--gold-primary); font-style: italic; }
+    .hero p { font-size: 1.06rem; color: var(--ink-muted); max-width: 560px; margin-bottom: 32px; }
+    .hero-cta-group { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 42px; }
+    .btn-primary {
+      background: var(--ink-dark); color: #fff; border: none; padding: 15px 30px; border-radius: 999px;
+      font-family: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px; transition: var(--transition);
+    }
+    .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(140, 107, 50, 0.25); }
+    .btn-secondary {
+      background: transparent; color: var(--ink-dark); border: 1.5px solid var(--border-soft);
+      padding: 15px 28px; border-radius: 999px; font-family: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+    }
+    .btn-secondary:hover { border-color: var(--gold-primary); background: var(--bg-sand); }
+
+    .hero-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-top: 26px; border-top: 1px solid var(--border-soft); }
+    .metric-item h3 { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 700; color: var(--gold-dark); line-height: 1; }
+    .metric-item p { font-size: 0.82rem; color: var(--ink-muted); margin: 4px 0 0; }
+
+    .hero-visual { position: relative; }
+    .hero-image-frame {
+      position: relative; border-radius: 28px; overflow: hidden;
+      box-shadow: 0 28px 65px rgba(26, 24, 22, 0.16); border: 6px solid #fff; aspect-ratio: 1 / 1;
+      background: var(--bg-sand);
+    }
+    .hero-image-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s ease; }
+    .hero-image-frame:hover img { transform: scale(1.04); }
+    .hero-floating-card {
+      position: absolute; bottom: 24px; left: -24px; background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px); padding: 16px 22px; border-radius: 18px;
+      border: 1px solid var(--border-soft); box-shadow: 0 18px 40px rgba(26, 24, 22, 0.12);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .floating-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--bg-sand); color: var(--gold-dark);
+      display: flex; align-items: center; justify-content: center; font-weight: 800;
+    }
+
+    /* SECTIONS & SHOWCASE */
+    .section-wrap { max-width: 1340px; margin: 0 auto 80px; padding: 0 28px; }
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    .section-tag { font-size: 0.76rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 10px; display: block; }
+    .section-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.1rem, 3.4vw, 3rem); font-weight: 700; line-height: 1.15; margin-bottom: 12px; }
+    .section-header p { color: var(--ink-muted); font-size: 0.98rem; }
+
+    .showcase-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .showcase-card {
+      background: var(--bg-card); border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border-soft); box-shadow: var(--shadow-soft);
+      cursor: pointer; transition: var(--transition); display: flex; flex-direction: column;
+    }
+    .showcase-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); border-color: var(--gold-primary); }
+    .showcase-img { height: 220px; overflow: hidden; position: relative; background: var(--bg-sand); }
+    .showcase-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .showcase-card:hover .showcase-img img { transform: scale(1.07); }
+    .showcase-count {
+      position: absolute; top: 14px; right: 14px; background: rgba(26, 24, 22, 0.82);
+      color: var(--gold-light); font-size: 0.74rem; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+    }
+    .showcase-body { padding: 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .showcase-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.48rem; font-weight: 700; margin-bottom: 8px; }
+    .showcase-body p { font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 18px; }
+    .showcase-link { font-size: 0.84rem; font-weight: 700; color: var(--gold-dark); }
+
+    /* CATALOG */
+    .catalog-banner {
+      background: linear-gradient(135deg, #1A1816 0%, #2C261F 100%); color: #fff;
+      border-radius: 24px; padding: 44px 40px; margin: 28px auto 36px; max-width: 1340px;
+      position: relative; overflow: hidden;
+    }
+    .catalog-banner::after {
+      content: 'SOLE EDT'; position: absolute; right: 30px; bottom: -20px;
+      font-family: 'Cormorant Garamond', serif; font-size: 6.5rem; font-weight: 700;
+      color: rgba(212, 180, 123, 0.07); pointer-events: none;
+    }
+    .catalog-banner h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; color: var(--gold-light); margin-bottom: 6px; }
+    .catalog-banner p { color: #CFC7BC; font-size: 0.95rem; max-width: 600px; }
+
+    .filter-toolbar {
+      background: #fff; border: 1px solid var(--border-soft); border-radius: 20px;
+      padding: 20px 24px; margin-bottom: 28px; box-shadow: var(--shadow-soft);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .filter-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-tab {
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border-soft);
+      background: var(--bg-cream); color: var(--ink-dark); font-family: inherit;
+      font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+    }
+    .cat-tab.active { background: var(--ink-dark); color: var(--gold-light); border-color: var(--ink-dark); }
+
+    .search-box { position: relative; min-width: 280px; flex: 1; max-width: 380px; }
+    .search-box input {
+      width: 100%; padding: 11px 16px 11px 42px; border-radius: 999px;
+      border: 1.5px solid var(--border-soft); background: var(--bg-cream);
+      font-family: inherit; font-size: 0.9rem; outline: none;
+    }
+    .search-box input:focus { border-color: var(--gold-primary); background: #fff; }
+    .search-box svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); }
+
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
+    .product-card {
+      background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--border-soft);
+      overflow: hidden; box-shadow: var(--shadow-soft); transition: var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: var(--gold-primary); }
+    .product-thumb { position: relative; height: 210px; overflow: hidden; background: var(--bg-sand); cursor: pointer; }
+    .product-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .product-code-badge {
+      position: absolute; top: 12px; left: 12px; background: rgba(26, 24, 22, 0.85);
+      color: var(--gold-light); font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+    }
+    .product-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .product-sub { font-size: 0.74rem; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .product-title { font-size: 1rem; font-weight: 700; margin-bottom: 10px; cursor: pointer; }
+    .product-desc { font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 16px; flex: 1; }
+    .product-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .spec-chip { background: var(--bg-cream); border: 1px solid var(--border-soft); font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+    .product-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .btn-add-quote {
+      background: var(--ink-dark); color: #fff; border: none; padding: 10px 14px; border-radius: 10px;
+      font-family: inherit; font-size: 0.83rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+    }
+    .btn-add-quote:hover { background: var(--gold-dark); }
+    .btn-add-quote.added { background: #2E6F40; }
+    .btn-detail {
+      background: var(--bg-sand); color: var(--ink-dark); border: 1px solid var(--border-soft);
+      padding: 10px 13px; border-radius: 10px; font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+
+    /* ABOUT & CONTACT */
+    .about-grid, .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 32px; }
+    .value-box { background: #fff; padding: 24px; border-radius: 18px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-soft); }
+    .value-box h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--gold-dark); margin-bottom: 6px; }
+    .contact-info-card {
+      background: linear-gradient(145deg, #1A1816, #29231C); color: #fff; padding: 38px; border-radius: 24px;
+    }
+    .contact-info-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold-light); margin-bottom: 12px; }
+    .contact-form-card { background: #fff; padding: 38px; border-radius: 24px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-soft); }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 12px 16px; border-radius: 12px; border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream); font-family: inherit; font-size: 0.92rem; outline: none;
+    }
+
+    /* MODAL & DRAWER */
+    .modal-backdrop, .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 18, 16, 0.65); backdrop-filter: blur(5px);
+      z-index: 5000; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .drawer-backdrop { justify-content: flex-end; padding: 0; z-index: 6000; }
+    .modal-backdrop.open, .drawer-backdrop.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 24px; max-width: 720px; width: 100%; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+    .modal-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-content { padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
+    .drawer-panel { width: 100%; max-width: 440px; background: #fff; height: 100%; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .drawer-items { flex: 1; overflow-y: auto; margin: 18px 0; display: flex; flex-direction: column; gap: 12px; }
+    .drawer-item { background: var(--bg-cream); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-soft); display: flex; justify-content: space-between; align-items: center; }
+
+    /* FOOTER */
+    footer { background: #141210; color: #CFC7BC; padding: 60px 28px 30px; margin-top: 80px; }
+    .footer-inner { max-width: 1340px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-bottom { max-width: 1340px; margin: 24px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: #8A8175; }
+
+    .mobile-nav { display: none; justify-content: space-around; padding: 10px 12px; background: var(--bg-sand); border-bottom: 1px solid var(--border-soft); }
+
+    @media (max-width: 1024px) {
+      .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .showcase-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-floating-card { left: 16px; bottom: 16px; }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .mobile-nav { display: flex; }
+      .showcase-grid, .modal-box, .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="loader-logo">SOLE</div>
+    <div class="loader-sub">ENDÜSTRİYEL TEMİZLİK & HİJYEN</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- PAGE TRANSITION CURTAIN -->
+  <div id="pageCurtain"><span id="curtainTitle">SOLE EDT</span></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('home', 'Ana Sayfa')">
+        <div class="brand-mark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">SOLE</span>
+          <span class="brand-subtitle">EDT TEDARİK</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-page="home" onclick="navigateTo('home', 'Ana Sayfa')">Ana Sayfa</button>
+        <button class="nav-btn" data-page="catalog" onclick="navigateTo('catalog', 'Ürün Kataloğu')">Ürün Kataloğu</button>
+        <button class="nav-btn" data-page="about" onclick="navigateTo('about', 'Hakkımızda')">Hakkımızda</button>
+        <button class="nav-btn" data-page="contact" onclick="navigateTo('contact', 'İletişim')">İletişim</button>
+      </nav>
+
+      <button class="quote-drawer-btn" onclick="toggleQuoteDrawer(true)">
+        <span>Teklif Listem</span>
+        <span class="quote-badge" id="quoteCountBadge">0</span>
+      </button>
+    </div>
+
+    <div class="mobile-nav">
+      <button class="nav-btn active" data-page="home" onclick="navigateTo('home', 'Ana Sayfa')">Ana Sayfa</button>
+      <button class="nav-btn" data-page="catalog" onclick="navigateTo('catalog', 'Katalog')">Katalog</button>
+      <button class="nav-btn" data-page="about" onclick="navigateTo('about', 'Hakkımızda')">Hakkımızda</button>
+      <button class="nav-btn" data-page="contact" onclick="navigateTo('contact', 'İletişim')">İletişim</button>
+    </div>
+  </header>
+
+  <!-- 1. ANA SAYFA -->
+  <main id="view-home" class="page-view active">
+    <section class="hero">
+      <div>
+        <div class="hero-pill">Kurumsal Hijyen & Endüstriyel Çözüm Ortağınız</div>
+        <h1>İşletmeniz İçin <span>Kusursuz Hijyen</span> ve Prestijli Tedarik</h1>
+        <p>
+          SOLE EDT olarak otel, restoran, hastane, okul ve kurumsal işletmelerin tüm endüstriyel temizlik kimyasalları,
+          kağıt grubu, profesyonel sarf malzemeleri ve kişisel hijyen ihtiyaçlarını tek çatı altında sunuyoruz.
+        </p>
+        <div class="hero-cta-group">
+          <button class="btn-primary" onclick="navigateTo('catalog', 'Ürün Kataloğu')">
+            <span>Tüm Ürünleri İncele</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn-secondary" onclick="navigateTo('about', 'Hakkımızda')">Kurumsal Hikayemiz</button>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-item"><h3>4 Ana</h3><p>Profesyonel Ürün Grubu</p></div>
+          <div class="metric-item"><h3>150+</h3><p>Endüstriyel Ürün Çeşidi</p></div>
+          <div class="metric-item"><h3>%100</h3><p>Kurumsal Tedarik Güvencesi</p></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img src="images/hero.jpg" alt="SOLE EDT Kurumsal Hijyen Çözümleri" onerror="this.src='https://placehold.co/800x800/F2EDE4/8C6B32?text=SOLE+EDT+HERO'">
+        </div>
+        <div class="hero-floating-card">
+          <div class="floating-icon">✓</div>
+          <div>
+            <strong>Hızlı Sevkiyat & Stok</strong>
+            <p style="font-size: 0.8rem; color: var(--ink-muted); margin:0;">Kurumsal işletmelere özel düzenli teslimat</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap">
+      <div class="section-header">
+        <span class="section-tag">Ürün Gruplarımız</span>
+        <h2>Profesyonel Tedarik Kategorileri</h2>
+        <p>İşletmenizin günlük operasyonlarında ihtiyaç duyduğu tüm hijyen ve sarf çözümleri.</p>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="showcase-card" onclick="openCategoryFromHome('Kağıt Grubu')">
+          <div class="showcase-img">
+            <img src="images/kat-kagit.jpg" alt="Kağıt Grubu" onerror="this.src='https://placehold.co/600x400/F2EDE4/8C6B32?text=Kagit+Grubu'">
+            <span class="showcase-count">Endüstriyel</span>
+          </div>
+          <div class="showcase-body">
+            <div>
+              <h3>Kağıt Grubu</h3>
+              <p>Z-Katlama havlu, içten çekmeli rulo, jumbo tuvalet kağıdı ve dispanser peçeteler.</p>
+            </div>
+            <span class="showcase-link">Ürünleri Gör →</span>
+          </div>
+        </div>
+
+        <div class="showcase-card" onclick="openCategoryFromHome('Temizlik Kimyasalları')">
+          <div class="showcase-img">
+            <img src="images/kat-kimyasal.jpg" alt="Temizlik Kimyasalları" onerror="this.src='https://placehold.co/600x400/F2EDE4/8C6B32?text=Temizlik+Kimyasallari'">
+            <span class="showcase-count">Konsantre</span>
+          </div>
+          <div class="showcase-body">
+            <div>
+              <h3>Temizlik Kimyasalları</h3>
+              <p>Endüstriyel bulaşık deterjanları, yüzey temizleyiciler, yağ çözücüler ve dezenfektanlar.</p>
+            </div>
+            <span class="showcase-link">Ürünleri Gör →</span>
+          </div>
+        </div>
+
+        <div class="showcase-card" onclick="openCategoryFromHome('Sarf & Ekipman')">
+          <div class="showcase-img">
+            <img src="images/kat-sarf.jpg" alt="Sarf ve Ekipman" onerror="this.src='https://placehold.co/600x400/F2EDE4/8C6B32?text=Sarf+ve+Ekipman'">
+            <span class="showcase-count">Dayanıklı</span>
+          </div>
+          <div class="showcase-body">
+            <div>
+              <h3>Sarf & Ekipman</h3>
+              <p>Endüstriyel çöp torbaları, mikrofiber bezler, paspas sistemleri ve dispanser aparatlar.</p>
+            </div>
+            <span class="showcase-link">Ürünleri Gör →</span>
+          </div>
+        </div>
+
+        <div class="showcase-card" onclick="openCategoryFromHome('Kişisel Hijyen')">
+          <div class="showcase-img">
+            <img src="images/kat-hijyen.jpg" alt="Kişisel Hijyen" onerror="this.src='https://placehold.co/600x400/F2EDE4/8C6B32?text=Kisisel+Hijyen'">
+            <span class="showcase-count">Antibakteriyel</span>
+          </div>
+          <div class="showcase-body">
+            <div>
+              <h3>Kişisel Hijyen</h3>
+              <p>Köpük ve sıvı el sabunları, el dezenfektanları, galoş, bone ve tek kullanımlık eldivenler.</p>
+            </div>
+            <span class="showcase-link">Ürünleri Gör →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2. ÜRÜN KATALOĞU -->
+  <main id="view-catalog" class="page-view">
+    <div class="section-wrap">
+      <div class="catalog-banner">
+        <h1>Kurumsal Ürün Kataloğu</h1>
+        <p>İhtiyacınız olan ürünleri seçip teklif listenize ekleyebilir, toplu fiyat teklifi alabilirsiniz.</p>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="filter-top-row">
+          <div class="cat-tabs" id="categoryTabs">
+            <button class="cat-tab active" onclick="setCategory('Tümü', this)">Tümü</button>
+            <button class="cat-tab" onclick="setCategory('Kağıt Grubu', this)">Kağıt Grubu</button>
+            <button class="cat-tab" onclick="setCategory('Temizlik Kimyasalları', this)">Temizlik Kimyasalları</button>
+            <button class="cat-tab" onclick="setCategory('Sarf & Ekipman', this)">Sarf & Ekipman</button>
+            <button class="cat-tab" onclick="setCategory('Kişisel Hijyen', this)">Kişisel Hijyen</button>
+          </div>
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="Ürün adı veya kodu ara..." oninput="renderProducts()">
+          </div>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </main>
+
+  <!-- 3. HAKKIMIZDA -->
+  <main id="view-about" class="page-view">
+    <div class="section-wrap">
+      <div class="catalog-banner">
+        <h1>Hakkımızda</h1>
+        <p>Kalite, güven ve sürdürülebilir hijyen anlayışıyla işletmelerin yanındayız.</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <span class="section-tag">SOLE EDT</span>
+          <h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; margin-bottom: 16px;">Kurumsal Tedarikte Güvenilir Çözüm Ortağı</h2>
+          <p style="color: var(--ink-muted); margin-bottom: 16px;">
+            SOLE EDT; konaklama tesisleri, yeme-içme işletmeleri, sağlık kuruluşları, eğitim kurumları ve fabrikalar için
+            yüksek standartlı temizlik ve sarf malzemeleri tedarik etmektedir.
+          </p>
+          <p style="color: var(--ink-muted);">
+            Doğru ürün seçimi, maliyet optimizasyonu ve kesintisiz stok yönetimi ile işletmenizin hijyen kalitesini en üst seviyeye taşıyoruz.
+          </p>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="value-box"><h4>Kesintisiz Stok</h4><p>Yüksek hacimli taleplere anında yanıt veren güçlü depo altyapısı.</p></div>
+          <div class="value-box"><h4>Maliyet Avantajı</h4><p>Konsantre formüller ve toptan tedarik ile işletme bütçesine katkı.</p></div>
+          <div class="value-box"><h4>Hızlı Lojistik</h4><p>Planlı sevkiyat ağı ile siparişleriniz tam zamanında kapınızda.</p></div>
+          <div class="value-box"><h4>Kalite Standartları</h4><p>Sağlık ve çevre standartlarına uygun sertifikalı ürün portföyü.</p></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 4. İLETİŞİM -->
+  <main id="view-contact" class="page-view">
+    <div class="section-wrap">
+      <div class="catalog-banner">
+        <h1>İletişim & Teklif Talebi</h1>
+        <p>Kurumsal iş birlikleri ve toplu alım talepleriniz için bizimle iletişime geçin.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3>SOLE EDT Kurumsal</h3>
+          <p style="color: #CFC7BC; margin-bottom: 24px;">Satış ve müşteri temsilcilerimiz taleplerinize en kısa sürede dönüş sağlayacaktır.</p>
+          <p style="margin-bottom: 14px;"><strong>Adres:</strong> Alanya / Antalya, Türkiye</p>
+          <p style="margin-bottom: 14px;"><strong>E-Posta:</strong> info@soleedt.com</p>
+          <p style="margin-bottom: 14px;"><strong>Çalışma Saatleri:</strong> Pazartesi - Cumartesi | 08:30 - 18:30</p>
+        </div>
+        <div class="contact-form-card">
+          <form onsubmit="submitContactForm(event)">
+            <div class="form-group">
+              <label>Adınız Soyadınız / Firma Adı</label>
+              <input type="text" required placeholder="Örn: Ahmet Yılmaz - Grand Otel">
+            </div>
+            <div class="form-group">
+              <label>Telefon Numaranız</label>
+              <input type="tel" required placeholder="05XX XXX XX XX">
+            </div>
+            <div class="form-group">
+              <label>Mesajınız</label>
+              <textarea rows="4" required placeholder="İhtiyaç duyduğunuz ürünler veya talebiniz..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Mesajı Gönder</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ÜRÜN DETAY MODAL -->
+  <div class="modal-backdrop" id="productModal" onclick="if(event.target===this) closeProductModal()">
+    <div class="modal-box">
+      <div class="modal-img"><img id="modalImg" src="" alt=""></div>
+      <div class="modal-content">
+        <div>
+          <span class="product-sub" id="modalCat"></span>
+          <h2 id="modalTitle" style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; margin: 6px 0 12px;"></h2>
+          <p id="modalDesc" style="color: var(--ink-muted); font-size: 0.92rem; margin-bottom: 16px;"></p>
+          <div id="modalSpecs" class="product-specs"></div>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button id="modalAddBtn" class="btn-primary" style="flex:1; justify-content:center;">Teklif Listesine Ekle</button>
+          <button onclick="closeProductModal()" class="btn-secondary">Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEKLİF LİSTESİ ÇEKMECESİ -->
+  <div class="drawer-backdrop" id="quoteDrawer" onclick="if(event.target===this) toggleQuoteDrawer(false)">
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;">Teklif Listem</h3>
+          <button onclick="toggleQuoteDrawer(false)" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">×</button>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--ink-muted);">Seçtiğiniz ürünler için toplu fiyat teklifi oluşturun.</p>
+      </div>
+      <div class="drawer-items" id="drawerItems"></div>
+      <div>
+        <button onclick="sendWhatsAppQuote()" class="btn-primary" style="width:100%; justify-content:center; margin-bottom:8px;">WhatsApp ile Teklif İste</button>
+        <button onclick="clearQuoteList()" class="btn-secondary" style="width:100%;">Listeyi Temizle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h3 style="font-family: 'Cormorant Garamond', serif; color: var(--gold-light); font-size: 1.8rem; letter-spacing: 3px;">SOLE EDT</h3>
+        <p style="font-size: 0.88rem; margin-top: 10px; max-width: 360px;">Kurumsal hijyen, endüstriyel temizlik kimyasalları ve profesyonel kağıt grubu tedarik çözümleri.</p>
+      </div>
+      <div>
+        <h4 style="color:#fff; margin-bottom:12px;">Hızlı Menü</h4>
+        <p style="cursor:pointer; margin-bottom:6px;" onclick="navigateTo('home', 'Ana Sayfa')">Ana Sayfa</p>
+        <p style="cursor:pointer; margin-bottom:6px;" onclick="navigateTo('catalog', 'Ürün Kataloğu')">Ürün Kataloğu</p>
+        <p style="cursor:pointer; margin-bottom:6px;" onclick="navigateTo('about', 'Hakkımızda')">Hakkımızda</p>
+        <p style="cursor:pointer;" onclick="navigateTo('contact', 'İletişim')">İletişim</p>
+      </div>
+      <div>
+        <h4 style="color:#fff; margin-bottom:12px;">Kategoriler</h4>
+        <p style="cursor:pointer; margin-bottom:6px;" onclick="openCategoryFromHome('Kağıt Grubu')">Kağıt Grubu</p>
+        <p style="cursor:pointer; margin-bottom:6px;" onclick="openCategoryFromHome('Temizlik Kimyasalları')">Temizlik Kimyasalları</p>
+        <p style="cursor:pointer; margin-bottom:6px;" onclick="openCategoryFromHome('Sarf & Ekipman')">Sarf & Ekipman</p>
+        <p style="cursor:pointer;" onclick="openCategoryFromHome('Kişisel Hijyen')">Kişisel Hijyen</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SOLE EDT. Tüm hakları saklıdır.</span>
+      <span>Endüstriyel Temizlik & Hijyen Tedarik</span>
+    </div>
+  </footer>
+
+  <script>
+    // ÖRNEK ÜRÜN VERİTABANI (Görselleri images/ klasörüne ekleyebilirsin)
+    const products = [
+      { id: 1, code: "SL-101", name: "Z-Katlama Dispenser Havlu (200'lü x 12 Paket)", category: "Kağıt Grubu", desc: "Yüksek emici güce sahip, %100 saf selüloz çift katlı profesyonel Z-katlama kağıt havlu.", specs: ["Çift Katlı", "2400 Yaprak", "Saf Selüloz"], img: "images/kat-kagit.jpg" },
+      { id: 2, code: "SL-102", name: "İçten Çekmeli Hareketli Rulo Havlu (6 Rulo)", category: "Kağıt Grubu", desc: "Yoğun trafikli işletmeler ve lavabolar için ekonomik ve hijyenik rulo havlu.", specs: ["6 Rulo / Koli", "Yüksek Dayanım", "Dispanser Uyumlu"], img: "images/kat-kagit.jpg" },
+      { id: 3, code: "SL-201", name: "Endüstriyel Bulaşık Makinesi Deterjanı (20 Kg)", category: "Temizlik Kimyasalları", desc: "Sanayi tipi bulaşık makineleri için kireç önleyici ve güçlü yağ çözücü formül.", specs: ["20 Kg Bidon", "Kireç Önleyici", "Yüksek Konsantre"], img: "images/kat-kimyasal.jpg" },
+      { id: 4, code: "SL-202", name: "Genel Yüzey Temizleyici - Bahar Ferahlığı (5 Lt)", category: "Temizlik Kimyasalları", desc: "Mermer, granit, seramik ve tüm yıkanabilir yüzeylerde iz bırakmayan kalıcı ferahlık.", specs: ["5 Lt Bidon", "İz Bırakmaz", "pH Nötr"], img: "images/kat-kimyasal.jpg" },
+      { id: 5, code: "SL-301", name: "Jumbo Boy Endüstriyel Çöp Torbası (80x110 cm)", category: "Sarf & Ekipman", desc: "Sızdırmaz yıldız dikişli, yırtılmaya dirençli ekstra kalın endüstriyel çöp torbası.", specs: ["80x110 cm", "Ekstra Kalın", "10'lu Rulo"], img: "images/kat-sarf.jpg" },
+      { id: 6, code: "SL-401", name: "Sedefli Sıvı El Sabunu (5 Lt)", category: "Kişisel Hijyen", desc: "Cildi kurutmayan gliserinli özel formül, hoş kokulu kurumsal sıvı el sabunu.", specs: ["5 Lt Bidon", "Gliserinli", "pH 5.5"], img: "images/kat-hijyen.jpg" }
+    ];
+
+    let currentCategory = "Tümü";
+    let quoteList = JSON.parse(localStorage.getItem("sole_quote_list")) || [];
+
+    // Preloader
+    window.addEventListener("load", () => {
+      setTimeout(() => document.getElementById("preloader").classList.add("hidden"), 450);
+      renderProducts();
+      updateQuoteUI();
+    });
+
+    // SPA Sayfa Geçişi
+    function navigateTo(pageId, title) {
+      const curtain = document.getElementById("pageCurtain");
+      document.getElementById("curtainTitle").textContent = title;
+      curtain.classList.add("active");
+
+      setTimeout(() => {
+        document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+        document.getElementById("view-" + pageId).classList.add("active");
+
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.page === pageId);
+        });
+
+        window.scrollTo({ top: 0, behavior: "instant" });
+        curtain.classList.remove("active");
+      }, 320);
+    }
+
+    function openCategoryFromHome(cat) {
+      navigateTo("catalog", cat);
+      setTimeout(() => {
+        const tabs = document.querySelectorAll(".cat-tab");
+        tabs.forEach(t => {
+          if (t.textContent.trim() === cat) setCategory(cat, t);
+        });
+      }, 350);
+    }
+
+    function setCategory(cat, btnEl) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-tab").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const search = (document.getElementById("searchInput")?.value || "").toLowerCase();
+
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "Tümü" || p.category === currentCategory;
+        const matchSearch = p.name.toLowerCase().includes(search) || p.code.toLowerCase().includes(search);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        const isAdded = quoteList.some(item => item.id === p.id);
+        return `
+          <div class="product-card">
+            <div class="product-thumb" onclick="openProductModal(${p.id})">
+              <img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/600x400/F2EDE4/8C6B32?text=${p.code}'">
+              <span class="product-code-badge">${p.code}</span>
+            </div>
+            <div class="product-body">
+              <span class="product-sub">${p.category}</span>
+              <h3 class="product-title" onclick="openProductModal(${p.id})">${p.name}</h3>
+              <p class="product-desc">${p.desc}</p>
+              <div class="product-specs">${p.specs.map(s => `<span class="spec-chip">${s}</span>`).join("")}</div>
+              <div class="product-actions">
+                <button class="btn-add-quote ${isAdded ? 'added' : ''}" onclick="addToQuote(${p.id})">
+                  ${isAdded ? '✓ Listede' : '+ Teklife Ekle'}
+                </button>
+                <button class="btn-detail" onclick="openProductModal(${p.id})">Detay</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openProductModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("modalImg").src = p.img;
+      document.getElementById("modalCat").textContent = `${p.category} • ${p.code}`;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalDesc").textContent = p.desc;
+      document.getElementById("modalSpecs").innerHTML = p.specs.map(s => `<span class="spec-chip">${s}</span>`).join("");
+      document.getElementById("modalAddBtn").onclick = () => { addToQuote(p.id); closeProductModal(); };
+      document.getElementById("productModal").classList.add("open");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.remove("open");
+    }
+
+    function addToQuote(id) {
+      const p = products.find(x => x.id === id);
+      const existing = quoteList.find(x => x.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        quoteList.push({ ...p, qty: 1 });
+      }
+      saveQuote();
+    }
+
+    function removeFromQuote(id) {
+      quoteList = quoteList.filter(x => x.id !== id);
+      saveQuote();
+    }
+
+    function clearQuoteList() {
+      quoteList = [];
+      saveQuote();
+    }
+
+    function saveQuote() {
+      localStorage.setItem("sole_quote_list", JSON.stringify(quoteList));
+      updateQuoteUI();
+      renderProducts();
+    }
+
+    function updateQuoteUI() {
+      const total = quoteList.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("quoteCountBadge").textContent = total;
+
+      const container = document.getElementById("drawerItems");
+      if (quoteList.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--ink-muted); margin-top:40px;">Teklif listeniz henüz boş.</p>`;
+        return;
+      }
+      container.innerHTML = quoteList.map(item => `
+        <div class="drawer-item">
+          <div>
+            <strong style="font-size:0.9rem; display:block;">${item.name}</strong>
+            <span style="font-size:0.78rem; color:var(--gold-dark);">${item.code} • Adet/Koli: ${item.qty}</span>
+          </div>
+          <button onclick="removeFromQuote(${item.id})" style="background:none; border:none; color:#B00020; font-weight:700; cursor:pointer;">Sil</button>
+        </div>
+      `).join("");
+    }
+
+    function toggleQuoteDrawer(open) {
+      document.getElementById("quoteDrawer").classList.toggle("open", open);
+    }
+
+    function sendWhatsAppQuote() {
+      if (quoteList.length === 0) return alert("Lütfen önce teklif listenize ürün ekleyin.");
+      const lines = quoteList.map(i => `- [${i.code}] ${i.name} (${i.qty} Adet/Koli)`).join("%0A");
+      const msg = `Merhaba SOLE EDT, aşağıdaki ürünler için kurumsal fiyat teklifi almak istiyorum:%0A%0A${lines}`;
+      window.open(`https://wa.me/905000000000?text=${msg}`, "_blank"); // Numarayı kendi numaranla değiştir
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      alert("Talebiniz alındı! En kısa sürede sizinle iletişime geçeceğiz.");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
